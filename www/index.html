@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta http-equiv="Content-Security-Policy" 
+      content="default-src 'self' data: gap: 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline' 'unsafe-eval';">
+    <!--
+        PAS de lien Google Fonts, PAS de CDN, PAS de ressources externes.
+        Cordova WebView peut crasher sur toute requête réseau non autorisée.
+    -->
+    <title>Calculateur IMC</title>
+    <link rel="stylesheet" type="text/css" href="css/index.css">
+</head>
+<body>
+
+    <!-- HERO -->
+    <div class="hero">
+        <div class="hero-icon">&#x2696;&#xFE0F;</div>
+        <h1>Calculateur <span class="accent">IMC</span></h1>
+        <p class="subtitle">Indice de Masse Corporelle</p>
+    </div>
+
+    <!-- FORMULAIRE -->
+    <div class="card">
+        <div class="form">
+
+            <div class="field">
+                <label for="poids">Poids (kg)</label>
+                <div class="input-wrap">
+                    <span class="input-icon">&#x1F4AA;</span>
+                    <input type="number" id="poids"
+                           placeholder="Ex : 70"
+                           min="1" max="300">
+                </div>
+            </div>
+
+            <div class="field">
+                <label for="taille">Taille (m)</label>
+                <div class="input-wrap">
+                    <span class="input-icon">&#x1F4CF;</span>
+                    <input type="number" id="taille"
+                           placeholder="Ex : 1.75"
+                           step="0.01" min="0.5" max="3">
+                </div>
+            </div>
+
+            <button onclick="calculerIMC()">Calculer mon IMC</button>
+
+        </div>
+    </div>
+
+    <!-- RÉSULTAT (injecté par JS) -->
+    <div id="resultat"></div>
+
+    <!--
+        cordova.js est généré par le build Cordova.
+        Il DOIT rester APRÈS le contenu et AVANT index.js.
+    -->
+    <script type="text/javascript" src="cordova.js"></script>
+    <script type="text/javascript" src="js/index.js"></script>
+
+</body>
+</html>
